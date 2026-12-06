@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cincinnati Explorer: parks, bridges and landmarks</title>
+  <meta name="description" content="An interactive map of Cincinnati-area parks, bridges and landmarks built on OpenStreetMap data, with category filters, a random-spot button and a live stats panel.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Parks · bridges · landmarks · Greater Cincinnati</p>
+      <h1>Cincinnati Explorer</h1>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="stage">
+      <div id="map" role="application" aria-label="Map of Cincinnati-area parks, bridges and landmarks"></div>
+      <div id="card" class="card" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel">
+      <button type="button" id="random" class="primary big">Random spot <kbd>R</kbd></button>
+      <label class="row"><span>Search by name</span><input type="search" id="q" placeholder="e.g. bridge, zoo, Eden" autocomplete="off" spellcheck="false"></label>
+
+      <h2>Show</h2>
+      <div class="checks" id="cats"></div>
+      <div class="chips" id="subs" aria-label="Types"></div>
+      <label class="check one"><input type="checkbox" id="grid"> Density grid (where spots cluster)</label>
+
+      <h2>Stats</h2>
+      <div id="stats" aria-live="polite"></div>
+
+      <h2>In view <span id="viewCount"></span></h2>
+      <ul class="list" id="list"></ul>
+    </aside>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), pulled through the Overpass API. Map tiles © OpenStreetMap. Built with <a href="https://leafletjs.com">Leaflet</a>. Nothing here is official; check the places themselves for hours and access. <a href="https://github.com/Bigo47025/cincinnati-explorer">Source on GitHub</a>.</p>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

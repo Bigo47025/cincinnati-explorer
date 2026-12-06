@@ -1,0 +1,19 @@
+[out:json][timeout:120];
+(
+  nwr["leisure"~"^(park|nature_reserve)$"]["name"](38.95,-84.85,39.35,-84.25);
+  nwr["boundary"="national_park"]["name"](38.95,-84.85,39.35,-84.25);
+)->.parks;
+(
+  way["bridge"]["name"~"[Bb]ridge|[Vv]iaduct"]["highway"~"^(motorway|trunk|primary|secondary|tertiary|pedestrian|footway|cycleway)$"](38.95,-84.85,39.35,-84.25);
+  way["bridge"]["name"~"[Bb]ridge|[Vv]iaduct"]["railway"](38.95,-84.85,39.35,-84.25);
+  way["man_made"="bridge"]["name"](38.95,-84.85,39.35,-84.25);
+)->.bridges;
+(
+  nwr["tourism"~"^(attraction|museum|zoo|viewpoint|gallery|theme_park|aquarium)$"]["name"](38.95,-84.85,39.35,-84.25);
+  nwr["historic"~"^(monument|castle|ruins|fort|archaeological_site|building|ship|locomotive|aircraft)$"]["name"]["tourism"](38.95,-84.85,39.35,-84.25);
+  nwr["leisure"="stadium"]["name"](38.95,-84.85,39.35,-84.25);
+  nwr["amenity"~"^(theatre|planetarium|arts_centre)$"]["name"](38.95,-84.85,39.35,-84.25);
+  nwr["man_made"~"^(lighthouse|tower|observatory)$"]["name"](38.95,-84.85,39.35,-84.25);
+)->.land;
+(.parks;.bridges;.land;);
+out center tags bb;
