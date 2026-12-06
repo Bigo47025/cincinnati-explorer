@@ -1,7 +1,7 @@
 // Run: node tests/logic.test.js   (no dependencies)
 const assert = require('assert'); const fs = require('fs'); const path = require('path');
-const X = require('../logic.js');
-const src = fs.readFileSync(path.join(__dirname, '../data.js'), 'utf8');
+const X = require('../assets/js/logic.js');
+const src = fs.readFileSync(path.join(__dirname, '../assets/js/data.js'), 'utf8');
 const SPOTS = JSON.parse(src.split('window.SPOTS = ')[1].replace(/;\s*$/, ''));
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; console.log('ok   ' + m); };
 
